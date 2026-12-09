@@ -219,9 +219,6 @@ Database constraints help prevent duplicate bookings for the same doctor and app
 | 12 | Delete an appointment | Appointment record removed |
 | 13 | Delete a patient as administrator | Patient and linked appointments removed |
 
-## Screenshots
-
-Screenshots of the application's patient portal, doctor directory, appointment booking page, and administrator dashboard can be added here to demonstrate the application's interface and functionality.
 
 ## Learning Outcomes
 
