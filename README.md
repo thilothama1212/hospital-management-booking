@@ -1,49 +1,256 @@
-# CarePoint Hospital Appointment Booking
+# CarePoint – Hospital Appointment Booking System
 
-PHP + MySQL portal for XAMPP with patient self-service and an administrator area. Patients can register, sign in, browse doctors, book appointments, review/cancel/delete their bookings, update their profile, and delete their account. Administrators can add/edit/deactivate/delete doctors, review/edit/delete patient accounts, and edit status/date/time or delete appointments.
+A web-based hospital appointment booking and management portal built using **PHP, MySQL, HTML, CSS, and JavaScript**. CarePoint provides a patient portal for booking and managing appointments and an administrator dashboard for managing doctors, patients, and appointment records.
 
-## Run it with XAMPP
+The project demonstrates web application development, database integration, CRUD operations, authentication, input validation, and appointment scheduling.
 
-1. Install/start XAMPP and start **Apache** and **MySQL** in the Control Panel.
-2. Copy this whole `hospital-appointment-booking` folder into XAMPP's `htdocs` folder. For example: `C:\xampp\htdocs\hospital-appointment-booking`.
-3. Open `http://localhost/phpmyadmin` in a browser.
-4. Select **Import**, choose this folder's `database.sql`, then select **Import** at the bottom. This creates the `hospital_booking` database and its three tables (`patients`, `doctors`, `appointments`) plus sample doctors. Alternatively, paste the SQL into phpMyAdmin's **SQL** tab and click **Go**.
-5. Open `config.php`. The defaults match a fresh XAMPP install (`root`, blank password). If you set a MySQL root password, enter it in `DB_PASS`.
-6. Visit `http://localhost/hospital-appointment-booking/`. Register an account, sign in, then use **Find a doctor** to book.
-7. For management options, open `http://localhost/hospital-appointment-booking/admin_setup.php` once and create the first administrator username and password. Then sign in at `admin_login.php`. Setup closes after the first administrator is saved. Keep the administrator password private.
+## Project Overview
 
-## Validation and data safety
+CarePoint simplifies the hospital appointment booking process by allowing patients to register, explore available doctors, and manage their appointments online.
 
-Name, email and phone use the requested patterns. Registration also checks password complexity, matching confirmation, a real date of birth, and age 18+ (JavaScript and PHP). Booking requires one doctor, date and time; each doctor/time slot can only be booked once. The sample cart quantity and subtotal/discount rules are specific to a book cart and have no hospital appointment equivalent, so they are not applied to appointments. Slot availability is enforced in MySQL, and a failed booking shows an error. Server-side checks remain active if browser JavaScript is disabled.
+It also provides an administrator interface to maintain doctor information, manage patient accounts, and oversee appointment records through a centralized dashboard.
 
-Passwords are stored as PHP password hashes. Queries use PDO prepared statements and output is HTML-escaped. Change default database credentials for any non-local deployment; this sample is for local learning and does not implement hospital-grade clinical records, email verification, or staff administration.
+## Key Features
 
-## Files
+### Patient Portal
+- Patient registration and login
+- Password validation and secure password hashing
+- Browse available doctors
+- Book appointments with selected doctors
+- View, cancel, and delete appointments
+- Update personal profile information
+- Delete patient account
+- Appointment dashboard
 
-- `login.php`, `register.php`: client authentication and registration
-- `dashboard.php`, `doctors.php`, `appointments.php`, `profile.php`: patient portal pages
-- `logout.php`: ends the session
-- `admin_setup.php`, `admin_login.php`, `admin.php`: first administrator setup, sign-in, and overview
-- `admin_doctors.php`, `admin_patients.php`, `admin_appointments.php`: administrator CRUD screens
-- `admin_logout.php`: administrator sign-out
-- `config.php`: session, database connection, shared validation and page helpers
-- `style.css`, `script.js`: responsive styling and browser validation
-- `database.sql`: schema and sample doctor data
+### Administrator Dashboard
+- Initial administrator account setup
+- Secure administrator login and logout
+- Add, edit, deactivate, and delete doctor records
+- View, edit, and delete patient accounts
+- View and manage appointments
+- Update appointment date, time, and status
+- Centralized management of hospital booking records
 
-## Report test cases
+### Validation and Security
+- Name validation using specified character patterns
+- Email and phone number validation
+- Password complexity and confirmation checks
+- Age eligibility validation (18 years and above)
+- Client-side and server-side input validation
+- Password hashing using PHP `password_hash()`
+- Database queries using PDO prepared statements
+- HTML output escaping to reduce cross-site scripting (XSS) risks
+- Duplicate appointment slot prevention through database constraints
 
-| No. | Input | Expected result |
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| HTML | Webpage structure |
+| CSS | Styling and responsive layout |
+| JavaScript | Client-side validation and interaction |
+| PHP | Server-side logic and authentication |
+| MySQL | Database management and storage |
+| phpMyAdmin | Database import and administration |
+| XAMPP | Local development environment |
+| Git | Version control |
+| GitHub | Source code hosting |
+
+## System Modules
+
+| Module | Description |
+|---|---|
+| Patient Authentication | Registration, login, logout, and account management |
+| Doctor Directory | Browse available doctors |
+| Appointment Booking | Book and manage doctor appointments |
+| Patient Dashboard | View appointments and account information |
+| Administrator Authentication | Initial setup and admin login |
+| Doctor Management | Add, edit, deactivate, and delete doctors |
+| Patient Management | Review and manage patient accounts |
+| Appointment Management | Edit appointment details, status, and records |
+
+## Project Structure
+
+```text
+hospital-appointment-booking/
+│
+├── index.php
+├── login.php
+├── register.php
+├── dashboard.php
+├── doctors.php
+├── appointments.php
+├── profile.php
+├── logout.php
+│
+├── admin_setup.php
+├── admin_login.php
+├── admin_logout.php
+├── admin.php
+├── admin_doctors.php
+├── admin_patients.php
+├── admin_appointments.php
+│
+├── config.php
+├── database.sql
+├── style.css
+├── script.js
+│
+├── README.md
+└── Hospital_Management_System_Report.md
+```
+
+## Installation and Setup
+
+CarePoint is designed to run locally using XAMPP.
+
+### Prerequisites
+
+- XAMPP
+- PHP
+- MySQL or MariaDB
+- Web browser
+
+### Step 1: Start XAMPP
+
+1. Install and open XAMPP Control Panel.
+2. Start **Apache**.
+3. Start **MySQL**.
+
+### Step 2: Copy the Project
+
+Copy the project folder into the XAMPP `htdocs` directory.
+
+Example:
+
+```text
+C:\xampp\htdocs\hospital-appointment-booking
+```
+
+### Step 3: Import the Database
+
+1. Open phpMyAdmin:
+
+   http://localhost/phpmyadmin
+
+2. Select the **Import** tab.
+3. Choose the project's `database.sql` file.
+4. Click **Import** or **Go** to execute the SQL file.
+
+The script creates the `hospital_booking` database and the following tables:
+
+- `patients`
+- `doctors`
+- `appointments`
+
+It also inserts sample doctor records.
+
+Alternatively, you can execute the SQL script through the SQL tab in phpMyAdmin.
+
+### Step 4: Configure the Database
+
+Open `config.php` and verify the database connection settings.
+
+The default settings are intended for a fresh XAMPP installation:
+
+```php
+DB_HOST = localhost
+DB_NAME = hospital_booking
+DB_USER = root
+DB_PASS = 
+```
+
+If your MySQL installation uses a password, configure the appropriate database password.
+
+**Note:** Default XAMPP database settings are intended for local development, not public production deployment.
+
+### Step 5: Run the Application
+
+Open the following URL in your browser:
+
+http://localhost/hospital-appointment-booking/
+
+Register a patient account, log in, browse doctors, and book an appointment.
+
+### Step 6: Set Up the Administrator
+
+1. Open:
+
+   http://localhost/hospital-appointment-booking/admin_setup.php
+
+2. Create the first administrator username and password.
+3. Open the administrator login page:
+
+   http://localhost/hospital-appointment-booking/admin_login.php
+
+4. Sign in to access the management dashboard.
+
+Administrator setup is intended for initial local configuration. For any public deployment, disable or securely restrict the setup endpoint after creating the administrator.
+
+## Database Design
+
+The application uses a relational MySQL database with three primary tables.
+
+| Table | Description |
+|---|---|
+| `patients` | Stores patient account and profile information |
+| `doctors` | Stores doctor information and availability |
+| `appointments` | Stores patient appointment bookings, date, time, and status |
+
+The appointment system associates patients and doctors with their respective booking records.
+
+Database constraints help prevent duplicate bookings for the same doctor and appointment slot.
+
+## Validation and Test Cases
+
+| No. | Test Scenario | Expected Result |
 |---|---|---|
-| 1 | Name `Ravi123` | Registration/profile error: letters and spaces only |
-| 2 | Phone `12345` | Error: 10 digits starting 6–9 |
-| 3 | DOB for a 17-year-old | Error: patient must be at least 18 |
-| 4 | Password missing uppercase/digit/symbol or under 8 characters | Password validation error |
-| 5 | Confirmation differs from password | Error: passwords do not match |
-| 6 | Book same doctor's date/time twice | Second booking fails; choose another slot |
-| 7 | Book a doctor with valid date/time | Confirmation appears in My appointments and dashboard |
-| 8 | Cancel a booked future appointment | Status changes to cancelled; slot is freed for booking |
-| 9 | Sign in with wrong password | Error shown; account is not opened |
-| 10 | Admin adds or edits a doctor | Doctor is saved and appears in the directory if active |
-| 11 | Admin deactivates a doctor | Doctor is hidden from new patient bookings |
-| 12 | Patient deletes their appointment | Appointment record is permanently removed |
-| 13 | Admin deletes a patient | Patient and linked appointment records are permanently removed |
+| 1 | Enter a name containing numbers | Validation error |
+| 2 | Enter an invalid phone number | Validation error |
+| 3 | Register a patient under 18 | Registration rejected |
+| 4 | Enter a password missing required characters | Password validation error |
+| 5 | Enter mismatched password confirmation | Error message displayed |
+| 6 | Book the same doctor's slot twice | Duplicate booking rejected |
+| 7 | Book a doctor with valid date and time | Appointment successfully created |
+| 8 | Cancel a future appointment | Appointment status updated and slot released |
+| 9 | Sign in with an incorrect password | Login rejected |
+| 10 | Add or edit a doctor as administrator | Doctor record updated |
+| 11 | Deactivate a doctor | Doctor unavailable for new bookings |
+| 12 | Delete an appointment | Appointment record removed |
+| 13 | Delete a patient as administrator | Patient and linked appointments removed |
+
+## Screenshots
+
+Screenshots of the application's patient portal, doctor directory, appointment booking page, and administrator dashboard can be added here to demonstrate the application's interface and functionality.
+
+## Learning Outcomes
+
+This project provided practical experience in:
+
+- Developing a full-stack web application
+- Integrating PHP with a MySQL database
+- Implementing user authentication and session handling
+- Performing database CRUD operations
+- Applying input validation and password hashing
+- Managing appointment scheduling and database constraints
+- Using Git and GitHub for source code version control
+
+## Limitations and Future Improvements
+
+This project is intended for educational and portfolio purposes.
+
+It is not a production-ready hospital information system and does not implement hospital-grade clinical data security, email verification, advanced staff authorization, or complete deployment hardening.
+
+Possible future enhancements include:
+
+- Email-based appointment confirmation
+- Password reset functionality
+- Appointment reminder notifications
+- Advanced doctor availability scheduling
+- Improved administrative access controls
+- Deployment with production-grade security configuration
+
+## Author
+
+Developed as an academic and portfolio project to demonstrate web development, database management, and application security fundamentals.
+
